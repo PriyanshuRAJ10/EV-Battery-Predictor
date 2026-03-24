@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV AI Telemetry & Range Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="glass-panel header">
+            <div class="logo">
+                <span class="pulse-dot"></span>
+                <h1>EV CORE INTELLIGENCE</h1>
+            </div>
+            <div class="status-badge">
+                <span id="ai-status">Predictive Model Active</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="grid-layout">
+            
+            <!-- Range & SoC Widget -->
+            <section class="glass-panel main-widget">
+                <div class="widget-header">
+                    <h2>AI Est. Range</h2>
+                </div>
+                <div class="range-display">
+                    <h1 id="range-val" class="neon-text-blue">--</h1>
+                    <span class="unit">km</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div id="soc-bar" class="progress-fill neon-bg-green" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric">
+                        <span class="label">State of Charge</span>
+                        <span id="soc-val" class="value neon-text-green">--%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">State of Health</span>
+                        <span id="soh-val" class="value text-muted">--%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Telemetry Graph -->
+            <section class="glass-panel graph-widget">
+                <div class="widget-header">
+                    <h2>Battery Kinetics</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="telemetryChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Thermals Widget -->
+            <section class="glass-panel sensor-widget">
+                <div class="widget-header">
+                    <h2>Thermal Dynamics</h2>
+                </div>
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <div class="icon-wrap neon-bg-orange">🔥</div>
+                        <div class="sensor-data">
+                            <span class="label">Motor Temp</span>
+                            <span id="motor-temp-val" class="value neon-text-orange">--°C</span>
+                        </div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="icon-wrap neon-bg-blue">🔋</div>
+                        <div class="sensor-data">
+                            <span class="label">Battery Temp</span>
+                            <span id="battery-temp-val" class="value neon-text-blue">--°C</span>
+                        </div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="icon-wrap neon-bg-white">⚡</div>
+                        <div class="sensor-data">
+                            <span class="label">Current Speed</span>
+                            <span id="speed-val" class="value neon-text-white">-- km/h</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../static/js/app.js"></script>
+</body>
+</html>
